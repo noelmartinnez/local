@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Local en el centro de Elche — Análisis de una decisión</title>
+<meta name="description" content="Análisis orientativo de la compra de un local de 42 m² en el centro de Elche: precio, costes, financiación, conversión a vivienda y rentabilidad." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Libre+Franklin:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#17251C;
+    --paper:#EEF0E7;
+    --card:#F8F9F3;
+    --palm:#1C3B2E;
+    --palm-deep:#12281E;
+    --date:#B4772C;
+    --date-soft:#DEB177;
+    --stone:#727A6E;
+    --alert:#9B4722;
+    --line:rgba(23,37,28,.14);
+    --line-soft:rgba(23,37,28,.08);
+    --display:"Fraunces",Georgia,serif;
+    --body:"Libre Franklin",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+
+  /* ---- top nav ---- */
+  nav.bar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(238,240,231,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  nav.bar .wrap{display:flex;align-items:center;gap:20px;min-height:54px;flex-wrap:wrap}
+  nav.bar .mark{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--palm);font-weight:500;white-space:nowrap}
+  nav.bar .links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+  nav.bar a{color:var(--stone);text-decoration:none}
+  nav.bar a:hover{color:var(--date)}
+
+  /* ---- hero ---- */
+  header.hero{padding:72px 0 40px}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--date);font-weight:500}
+  .eyebrow::before{content:"";display:inline-block;width:26px;height:1px;background:var(--date);vertical-align:middle;margin-right:12px;transform:translateY(-3px)}
+  h1{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(38px,7vw,62px);
+    line-height:1.02;
+    letter-spacing:-.015em;
+    margin:22px 0 0;
+  }
+  h1 em{font-style:italic;color:var(--palm)}
+  .thesis{font-size:clamp(18px,2.6vw,21px);color:var(--palm);max-width:60ch;margin-top:24px;line-height:1.5}
+  .thesis strong{color:var(--ink);font-weight:600}
+
+  /* property ficha */
+  .ficha{
+    margin-top:40px;
+    background:var(--palm);
+    color:#EEF0E7;
+    border-radius:14px;
+    padding:30px 32px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:26px 22px;
+  }
+  .ficha .fitem .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--date-soft);display:block;margin-bottom:7px}
+  .ficha .fitem .v{font-family:var(--display);font-size:23px;font-weight:500;line-height:1.15}
+  .ficha .fitem .v small{display:block;font-family:var(--body);font-size:13px;color:rgba(238,240,231,.7);font-weight:400;margin-top:4px;letter-spacing:0}
+
+  /* disclaimer */
+  .disclaimer{
+    margin-top:26px;
+    border-left:3px solid var(--date);
+    background:var(--card);
+    border-radius:0 10px 10px 0;
+    padding:16px 20px;
+    font-size:14.5px;
+    color:var(--stone);
+  }
+  .disclaimer strong{color:var(--ink)}
+
+  /* ---- decision gates: the signature ---- */
+  section.gates{padding:56px 0 20px}
+  .gates h2{font-family:var(--display);font-weight:500;font-size:30px;letter-spacing:-.01em}
+  .gates .sub{color:var(--stone);margin-top:8px;font-size:15.5px;max-width:58ch}
+  .gatelist{margin-top:30px;display:grid;gap:2px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .gate{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:16px;background:var(--card);padding:16px 20px}
+  .gate .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;color:#fff}
+  .gate .label{font-size:15.5px;font-weight:500}
+  .gate .label span{display:block;font-weight:400;font-size:13px;color:var(--stone);margin-top:2px}
+  .gate .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:20px;white-space:nowrap}
+  .g-ok .dot{background:var(--palm)}
+  .g-ok .tag{background:rgba(28,59,46,.1);color:var(--palm)}
+  .g-wait .dot{background:var(--date)}
+  .g-wait .tag{background:rgba(180,119,44,.14);color:var(--date)}
+  .g-risk .dot{background:var(--alert)}
+  .g-risk .tag{background:rgba(155,71,34,.12);color:var(--alert)}
+
+  /* ---- numbered sections ---- */
+  section.block{padding:52px 0;border-top:1px solid var(--line-soft)}
+  .num{font-family:var(--mono);font-size:13px;color:var(--date);letter-spacing:.1em;font-weight:500}
+  section.block h2{font-family:var(--display);font-weight:500;font-size:clamp(26px,4vw,34px);letter-spacing:-.01em;margin:6px 0 20px;line-height:1.1}
+  section.block h3{font-family:var(--display);font-weight:500;font-size:21px;margin:32px 0 10px;color:var(--palm-deep)}
+  p{margin:0 0 16px;max-width:66ch}
+  p:last-child{margin-bottom:0}
+  strong{font-weight:600}
+  em{font-style:italic}
+  a.inline{color:var(--palm);text-decoration:underline;text-decoration-color:var(--date-soft);text-underline-offset:2px}
+  ul.clean{list-style:none;margin:0 0 16px;max-width:66ch}
+  ul.clean li{position:relative;padding-left:24px;margin-bottom:9px}
+  ul.clean li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;background:var(--date);border-radius:50%}
+
+  /* callout */
+  .note{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:20px 22px;margin:22px 0}
+  .note.key{border-left:3px solid var(--palm)}
+  .note.warn{border-left:3px solid var(--alert)}
+  .note .nh{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);margin-bottom:8px}
+  .note p{margin-bottom:0}
+
+  /* tables */
+  .tablewrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:12px}
+  table{width:100%;border-collapse:collapse;font-size:15px;min-width:420px}
+  th,td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line-soft)}
+  thead th{background:var(--palm);color:#EEF0E7;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:rgba(28,59,46,.03)}
+  td.fig,th.fig{font-family:var(--mono);white-space:nowrap;text-align:right}
+  tr.total td{font-weight:600;background:rgba(180,119,44,.09)}
+  tr.total td.fig{color:var(--date)}
+
+  /* stat row */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:24px 0}
+  .stat{background:var(--card);padding:22px 20px}
+  .stat .big{font-family:var(--display);font-size:34px;font-weight:500;color:var(--palm);line-height:1}
+  .stat .cap{font-size:13px;color:var(--stone);margin-top:8px}
+
+  /* fork */
+  .fork{display:grid;gap:16px;margin:24px 0}
+  @media(min-width:640px){.fork{grid-template-columns:1fr 1fr 1fr}}
+  .opt{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--card)}
+  .opt .ot{font-family:var(--display);font-size:18px;font-weight:500;margin-bottom:8px}
+  .opt .verdict{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:20px;display:inline-block;margin-bottom:12px}
+  .opt.rec{border-color:var(--palm);box-shadow:0 0 0 1px var(--palm)}
+  .opt.rec .verdict{background:rgba(28,59,46,.1);color:var(--palm)}
+  .opt.mid .verdict{background:rgba(180,119,44,.14);color:var(--date)}
+  .opt.no .verdict{background:rgba(114,122,110,.16);color:var(--stone)}
+  .opt p{font-size:14px;color:var(--ink);margin-bottom:0}
+
+  /* checklist for next steps */
+  .who{display:grid;gap:16px;margin-top:24px}
+  .who .card{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--card)}
+  .who .card h4{font-family:var(--display);font-size:19px;font-weight:500;margin-bottom:4px}
+  .who .card .role{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--date);margin-bottom:14px}
+  .who .card ul{list-style:none}
+  .who .card li{position:relative;padding-left:26px;margin-bottom:9px;font-size:14.5px}
+  .who .card li::before{content:"→";position:absolute;left:0;top:0;color:var(--palm);font-weight:600}
+
+  footer{background:var(--palm-deep);color:rgba(238,240,231,.85);padding:48px 0 40px;margin-top:60px}
+  footer .wrap{max-width:860px}
+  footer h3{font-family:var(--display);font-weight:500;font-size:22px;color:#EEF0E7;margin-bottom:14px}
+  footer p{font-size:14px;color:rgba(238,240,231,.7);max-width:68ch}
+  footer .fine{margin-top:22px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:rgba(238,240,231,.45);text-transform:uppercase}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  :focus-visible{outline:2px solid var(--date);outline-offset:3px;border-radius:3px}
+</style>
+</head>
+<body>
+
+<nav class="bar">
+  <div class="wrap">
+    <span class="mark">Expediente · Elche</span>
+    <div class="links">
+      <a href="#estado">Estado</a>
+      <a href="#inmueble">El inmueble</a>
+      <a href="#contrato">Contrato</a>
+      <a href="#costes">Costes</a>
+      <a href="#vivienda">Vivienda</a>
+      <a href="#rentabilidad">Rentabilidad</a>
+      <a href="#riesgos">Riesgos</a>
+      <a href="#pasos">Pasos</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Análisis inmobiliario orientativo</span>
+    <h1>Un local de 42&nbsp;m² en el centro de Elche, y la pregunta de <em>qué hacer con él</em>.</h1>
+    <p class="thesis">Una amiga de la familia ofrece un local reformado junto al CEU por <strong>45.000&nbsp;€</strong>. La idea: convertirlo en loft para vivir, ahorrar para una casa mayor y, al mudarse, alquilarlo a estudiantes. Este documento reúne todo lo que hemos analizado para decidirlo con datos, no de palabra.</p>
+
+    <div class="ficha">
+      <div class="fitem"><span class="k">Inmueble</span><span class="v">Local 2<small>C/ Aspe 47 · finca 73.421</small></span></div>
+      <div class="fitem"><span class="k">Superficie</span><span class="v">42,49 m²<small>Útil 39,31 m² · junto al CEU</small></span></div>
+      <div class="fitem"><span class="k">Precio</span><span class="v">45.000 €<small>5.000 señal + 40.000 en feb.</small></span></div>
+      <div class="fitem"><span class="k">Compradores</span><span class="v">Noel + Anabel<small>50 % cada uno, proindiviso</small></span></div>
+      <div class="fitem"><span class="k">Escritura</span><span class="v">Feb 2027<small>Límite 28 de febrero</small></span></div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Esto es orientativo, no asesoramiento profesional.</strong> Ya hay un contrato privado de arras firmado y redactado por el lado vendedor (su contacto es un abogado). Antes de pagar los 5.000 €, este documento concreto necesita la revisión de un abogado <em>tuyo</em>, independiente — sobre todo por el tema de la agrupación registral. Las cifras, impuestos y normativa cambian y dependen del caso.
+    </div>
+  </div>
+</header>
+
+<section class="gates" id="estado">
+  <div class="wrap reveal">
+    <h2>Dónde está la decisión ahora mismo</h2>
+    <p class="sub">La operación no se decide de golpe: depende de una cadena de confirmaciones. Estas son las que ya están resueltas y las que faltan antes de comprometer dinero.</p>
+    <div class="gatelist">
+      <div class="gate g-ok">
+        <div class="dot">✓</div>
+        <div class="label">Viabilidad del cambio de uso a vivienda<span>Confirmada por tu tío arquitecto</span></div>
+        <div class="tag">Resuelto</div>
+      </div>
+      <div class="gate g-ok">
+        <div class="dot">✓</div>
+        <div class="label">Renta de alquiler realista para 42 m² junto al CEU<span>~500–600 €/mes, contrastado con anuncios reales</span></div>
+        <div class="tag">Resuelto</div>
+      </div>
+      <div class="gate g-risk">
+        <div class="dot">!</div>
+        <div class="label">Revisar el contrato con un abogado tuyo antes de pagar<span>Lo redactó el lado vendedor; hay puntos que atar</span></div>
+        <div class="tag">Cuidado</div>
+      </div>
+      <div class="gate g-risk">
+        <div class="dot">!</div>
+        <div class="label">La agrupación registral “Departamento Uno-Dos”<span>El local puede no existir como finca independiente hoy</span></div>
+        <div class="tag">Cuidado</div>
+      </div>
+      <div class="gate g-risk">
+        <div class="dot">!</div>
+        <div class="label">Tu suegra no figura como compradora<span>Aparecéis Noel y Anabel al 50 %: decidir de dónde sale el dinero</span></div>
+        <div class="tag">Cuidado</div>
+      </div>
+      <div class="gate g-wait">
+        <div class="dot">4</div>
+        <div class="label">Presupuesto cerrado de la conversión a vivienda<span>Que lo cifre tu tío, viendo el local en persona</span></div>
+        <div class="tag">Pendiente</div>
+      </div>
+      <div class="gate g-wait">
+        <div class="dot">5</div>
+        <div class="label">Nota simple y papeles del inmueble<span>Cargas, comunidad, IBI, estado de la agrupación</span></div>
+        <div class="tag">Pendiente</div>
+      </div>
+      <div class="gate g-wait">
+        <div class="dot">6</div>
+        <div class="label">Tener asegurados 40.000 € + ITP + gastos para febrero<span>Arras confirmatorias: no puedes desistir sin perder dinero</span></div>
+        <div class="tag">Pendiente</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="situacion">
+  <div class="wrap reveal">
+    <span class="num">01 — Punto de partida</span>
+    <h2>Tu situación</h2>
+    <p>23 años, ingeniero informático con año y medio de antigüedad. Sueldo de 20.000 € brutos + 3.000 € de bono anual, unos <strong>1.410 € netos al mes</strong>. Tienes <strong>31.000 € ahorrados</strong> (originalmente para la entrada de una casa) y proyectas llegar a unos 46.000 € en el momento de la firma.</p>
+    <p>Tu pareja empieza a trabajar en septiembre a media jornada (~700–800 €/mes). De cara a un banco, su sueldo pesará poco al principio por la antigüedad y el tipo de contrato; de cara a pagar las cuotas del día a día, sí suma de verdad.</p>
+    <div class="note key">
+      <div class="nh">La idea de fondo</div>
+      <p>No mezclar dos decisiones distintas: comprar tu vivienda habitual (para lo que ahorrabas) e invertir en un local. Aquí el plan las une —vivir barato en el loft mientras ahorras para la casa grande— y esa lógica es buena <em>si</em> la conversión a vivienda se hace bien y en regla.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="inmueble">
+  <div class="wrap reveal">
+    <span class="num">02 — Qué es realmente</span>
+    <h2>Un local, no una “casa barata”</h2>
+    <p>Aunque tenga parqué, aseo y salida de humos, registral y catastralmente <strong>sigue siendo un local</strong>. Eso cambia la financiación, los impuestos y lo que puedes hacer legalmente con él. No es un piso con descuento: es un local que, si todo encaja, se convierte en vivienda.</p>
+    <h3>Lo de “el banco lo tasará por 60.000 €”</h3>
+    <p>Puede ser cierto —comprar por debajo de mercado a través de un conocido es habitual— pero <strong>no te da la ventaja que parece</strong>. El banco presta sobre el <em>menor</em> valor entre precio y tasación, no sobre el mayor. Una tasación alta solo importaría el día que quisieras vender o refinanciar, no ahora.</p>
+  </div>
+</section>
+
+<section class="block" id="contrato">
+  <div class="wrap reveal">
+    <span class="num">03 — El contrato de arras</span>
+    <h2>Lo que dice, y lo que hay que atar</h2>
+    <p>Ya hay un contrato privado de compraventa firmado: precio 45.000 €, señal de 5.000 € ahora y 40.000 € en la escritura, antes del 28 de febrero de 2027. Está bien redactado y en varios puntos te protege. Pero lo redactó el lado vendedor —su contacto es un abogado— así que <strong>parece equilibrado, no es neutral</strong>. Necesitas un abogado tuyo antes de pagar.</p>
+
+    <h3>Los tres puntos críticos</h3>
+    <ul class="clean">
+      <li><strong>La agrupación registral.</strong> El local (Departamento Dos) fue agrupado con el vecino bajo “Departamento Uno-Dos”. Puede que <em>hoy no exista como finca independiente</em> en el Registro. El vendedor se obliga a segregarlo a su cargo (cláusula 5.ª), y si no lo consigue puedes prorrogar sin penalización. Bien resuelto en el papel, pero es lo que más puede retrasar o descarrilar la operación. Pide ya la nota simple para ver el estado real.</li>
+      <li><strong>Tu suegra no figura.</strong> Los compradores son Noel y Anabel al 50 %. Si ella pone dinero sin ser titular, es un préstamo o una donación (que puede tributar). El contrato permite cambiar la proporción y los titulares antes de la escritura: hay que decidirlo, no dejarlo en el aire.</li>
+      <li><strong>Son arras confirmatorias, no penitenciales.</strong> No puedes desistir libremente. Estás comprometido a comprar. Y no hay cláusula que te proteja si necesitaras hipoteca y el banco no la concede. Tienes que tener asegurados los 40.000 € + ITP + gastos para febrero, sí o sí.</li>
+    </ul>
+
+    <div class="note warn">
+      <div class="nh">La penalización no es simétrica</div>
+      <p>Si tú incumples, él retiene los 5.000 € <em>y</em> puede reclamar más daños. Si él incumple, solo devuelve el dinero. A tu favor: puedes <strong>exigir el cumplimiento</strong> (obligarle a escriturar). No es abusivo, pero tu abogado puede intentar equilibrarlo.</p>
+    </div>
+
+    <h3>Retoques antes de firmar y pagar</h3>
+    <ul class="clean">
+      <li>El medio de pago de los 5.000 € está <strong>en blanco</strong>: rellénalo como transferencia bancaria, nunca efectivo.</li>
+      <li>Pide la <strong>nota simple actualizada</strong> (confirma agrupación, propietario real y cargas).</li>
+      <li>Verifica que C/ Aspe 47 es el local que visitasteis, junto al CEU.</li>
+      <li>Añade a la documentación exigida el <strong>informe de habitabilidad</strong> con su nº de expediente.</li>
+      <li>Si cabe la posibilidad de financiar parte, añade una <strong>cláusula de recuperación de la señal si el banco no da la hipoteca</strong>.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="costes">
+  <div class="wrap reveal">
+    <span class="num">04 — Costes de compra</span>
+    <h2>Lo que cuesta comprarlo</h2>
+    <p>En la Comunidad Valenciana el ITP general es del <strong>9 %</strong>, y las reducciones para jóvenes menores de 35 solo aplican a <em>vivienda habitual</em>, no a un local. Aquí pagarías el tipo general.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Concepto</th><th class="fig">Importe aprox.</th></tr></thead>
+        <tbody>
+          <tr><td>Precio de compra</td><td class="fig">45.000 €</td></tr>
+          <tr><td>ITP (9 %)</td><td class="fig">4.050 €</td></tr>
+          <tr><td>Notaría + Registro + gestoría</td><td class="fig">800 – 1.500 €</td></tr>
+          <tr class="total"><td>Total compra</td><td class="fig">~50.000 – 50.500 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Recuerda: en febrero no salen solo 40.000 €, sino 40.000 € + ITP (~4.050 €) + notaría y registro. Con los ~46.000 € que proyectas vais justos si lo pagáis solo entre Anabel y tú; de ahí que el reparto del dinero (sección 08) sea el punto a cerrar cuanto antes.</p>
+  </div>
+</section>
+
+<section class="block" id="financiacion">
+  <div class="wrap reveal">
+    <span class="num">05 — Financiación</span>
+    <h2>Al contado o con hipoteca de local</h2>
+    <p>Las hipotecas de local son bastante peores que las de vivienda: financian menos (60–70 % frente al 80 %), a menos plazo (15–20 años frente a 30) y a un tipo más alto. Muchos bancos piden además actividad económica que justifique el uso.</p>
+    <div class="note warn">
+      <div class="nh">El efecto oculto</div>
+      <p>Si pides una hipoteca de local <strong>ahora</strong>, esa deuda cuenta en tu ratio de endeudamiento y puede reducir lo que te aprueben para la hipoteca de tu <em>futura</em> vivienda. Convendría modelarlo con un asesor hipotecario antes de decidir.</p>
+    </div>
+    <p>Para cubrir un hueco pequeño, un <strong>préstamo personal</strong> puntual suele salir mejor que arrastrar toda una hipoteca de local con sus condiciones.</p>
+  </div>
+</section>
+
+<section class="block" id="vivienda">
+  <div class="wrap reveal">
+    <span class="num">06 — Convertirlo en vivienda</span>
+    <h2>De local a loft, en regla</h2>
+    <p>Este es el punto que sostiene todo el plan. <strong>En España no se puede vivir legalmente en un local sin cambio de uso aprobado</strong>, ni empadronarse en él sin cédula de habitabilidad. Llamarlo “oficina” o no empadronarse no resuelve nada: lo que cuenta es el uso real —dónde duermes y haces tu vida—, no la etiqueta ni el buzón.</p>
+    <p>La buena noticia: tu tío ha confirmado que <strong>el cambio de uso es viable</strong> en este edificio. Elche ha agilizado mucho estas licencias en los últimos años. La regla de oro: <strong>no os mudéis hasta tener la licencia de primera ocupación concedida</strong>, aunque suponga esperar unos meses más.</p>
+
+    <h3>Requisitos de habitabilidad (norma DC-09, C. Valenciana)</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Requisito</th><th>Mínimo exigido</th></tr></thead>
+        <tbody>
+          <tr><td>Superficie útil de la vivienda</td><td>~30 m² (42 m² va sobrado)</td></tr>
+          <tr><td>Dormitorio</td><td>6 m²</td></tr>
+          <tr><td>Altura libre en salón y dormitorio</td><td>2,50 m</td></tr>
+          <tr><td>Altura libre en baño, cocina, pasillo</td><td>2,20 m</td></tr>
+          <tr><td>Ventilación e iluminación natural</td><td>En toda estancia, salvo baños y pasillos</td></tr>
+          <tr><td>Equipamiento</td><td>Cocina, tomas de agua y desagüe, lavadora</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>El punto que más suele tumbar estos proyectos es la <strong>ventilación e iluminación natural en cada estancia</strong> de un local a pie de calle. Es justo lo que tu tío tuvo que comprobar en persona.</p>
+
+    <h3>El tema de la riada (PATRICOVA)</h3>
+    <p>En zonas de riesgo de inundación 2–4, la norma pide que el suelo esté <strong>80 cm sobre la rasante</strong> de la calle (no “medio palmo”). Pero hay una excepción clave para el <strong>suelo urbano consolidado</strong> —edificios antiguos ya existentes, como el del centro—, donde se admiten medidas alternativas.</p>
+    <ul class="clean">
+      <li>Primero: comprobar en el <a class="inline" href="https://mediambient.gva.es/es/web/planificacion-territorial-e-infraestructura-verde/cartografia-del-patricova">visor oficial de PATRICOVA</a> si esa calle está siquiera en zona de riesgo. Si no lo está, no aplica y el parqué no corre peligro.</li>
+      <li>Si aplica, un <strong>estudio de inundabilidad</strong> puede justificar medidas puntuales —barrera desmontable en la puerta, válvulas antirretorno, un escalón solo en el acceso— sin arrancar todo el parqué.</li>
+    </ul>
+
+    <h3>Trámites, en orden</h3>
+    <ul class="clean">
+      <li>Proyecto técnico visado (tu tío) → licencia de obras y cambio de uso en el Ayuntamiento</li>
+      <li>Obra de adaptación (mínima, si ya está reformado) → boletines de instalaciones si se tocan</li>
+      <li>Certificado energético → declaración responsable de primera ocupación</li>
+      <li>Actualización en Catastro (a uso residencial) e inscripción del cambio en el Registro</li>
+    </ul>
+
+    <div class="note key">
+      <div class="nh">Estimación de costes de conversión</div>
+      <p>Proyecto técnico 1.000–1.800 € · tasas + ICIO 1.200–1.500 € · primera ocupación 150–300 € · certificado energético 100–300 € · notaría/registro 600–1.200 €. Si la reforma física ya está hecha, el total ronda los <strong>3.500–5.500 €</strong>. Tú trabajas con un colchón de 10.000–15.000 €, lo cual es prudente. <strong>La cifra que falta cerrar es el presupuesto real de tu tío.</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="rentabilidad">
+  <div class="wrap reveal">
+    <span class="num">07 — Rentabilidad como inversión</span>
+    <h2>Los números, con coste total ~65.000 €</h2>
+    <p>Escenario de trabajo: 50.000 € de compra + ~15.000 € de conversión = un loft de 42 m² ya legal, junto al CEU, por <strong>~65.000 €</strong> (~1.550 €/m², el precio medio de vivienda en Elche hoy). No es una ganga espectacular, pero entras pagando lo justo en una zona por encima de la media.</p>
+
+    <h3>Cuánto se alquila (dato real de mercado)</h3>
+    <p>Los anuncios activos de lofts y estudios de 40 m² en el centro se mueven entre ~450 € (básicos) y 700 € (reformados, mejor zona), con casos expresamente “frente al CEU”. Tu estimación de <strong>500–600 €/mes era realista, incluso conservadora</strong>.</p>
+    <div class="stats">
+      <div class="stat"><div class="big">550 €</div><div class="cap">Renta base prudente / mes</div></div>
+      <div class="stat"><div class="big">6.600 €</div><div class="cap">Ingreso bruto anual</div></div>
+      <div class="stat"><div class="big">~10 %</div><div class="cap">Rentabilidad bruta</div></div>
+      <div class="stat"><div class="big">~5,5–6 %</div><div class="cap">Rentabilidad neta estimada</div></div>
+    </div>
+    <p>Una rentabilidad bruta cercana al 10 % es notable en inmobiliario (lo normal ronda 4–6 %). No viene de nada mágico: viene del <strong>precio de entrada tan bajo</strong>, que hace que un alquiler modesto rinda alto.</p>
+
+    <h3>Revalorización del inmueble</h3>
+    <p>La vivienda en Elche ha subido ~45 % en 6 años, con un tirón reciente muy fuerte (+16–17 % interanual en 2026). Eso último es excepcional y no sostenible: para proyectar a largo plazo uso escenarios prudentes sobre los 65.000 €.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Escenario anual</th><th class="fig">A 10 años</th><th class="fig">A 20 años</th></tr></thead>
+        <tbody>
+          <tr><td>Conservador (3 %)</td><td class="fig">~87.000 €</td><td class="fig">~117.000 €</td></tr>
+          <tr><td>Moderado (5 %) — base de trabajo</td><td class="fig">~106.000 €</td><td class="fig">~172.000 €</td></tr>
+          <tr><td>Histórico Elche (6,5 %)</td><td class="fig">~122.000 €</td><td class="fig">~229.000 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Esta revalorización es <em>adicional</em> al alquiler. La trataría como la guinda, no como el motivo principal. Pendiente de restar los costes de venta futuros (plusvalía municipal, IRPF sobre la ganancia, comisión), que pueden comerse un 20–25 % de la plusvalía bruta.</p>
+  </div>
+</section>
+
+<section class="block" id="reparto">
+  <div class="wrap reveal">
+    <span class="num">08 — El reparto del pago</span>
+    <h2>Quién paga qué (y quién figura)</h2>
+    <p>Aquí hay un desajuste que resolver ya. En la conversación el plan era pagar a medias con tu suegra, pero <strong>en el contrato figuráis solo Noel y Anabel, al 50 % cada uno</strong>. Tu suegra no aparece como titular. Eso obliga a decidir una de dos cosas antes de la escritura:</p>
+    <ul class="clean">
+      <li><strong>Si la compráis Anabel y tú a medias</strong>, hay que confirmar de dónde sale vuestra mitad. Con los ahorros actuales vais justos: es el número a cerrar.</li>
+      <li><strong>Si tu suegra sigue poniendo dinero sin figurar</strong>, ese dinero es legalmente un préstamo o una donación a su hija. Si es donación, puede tributar por el Impuesto de Sucesiones y Donaciones; si es préstamo, documentarlo por escrito y con fecha para que Hacienda no lo trate como donación encubierta.</li>
+    </ul>
+    <div class="note key">
+      <div class="nh">La buena noticia</div>
+      <p>El contrato permite <strong>cambiar la proporción o los titulares antes de la escritura</strong> por escrito. Tenéis margen hasta febrero para dejarlo bien atado. Si al final entran tres nombres, un pacto que fije quién puede vender y qué pasa si alguien quiere salir evita conflictos familiares; lo redacta un abogado y cuesta poco.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="riesgos">
+  <div class="wrap reveal">
+    <span class="num">09 — Riesgos a vigilar</span>
+    <h2>Lo que no hay que perder de vista</h2>
+    <ul class="clean">
+      <li><strong>La agrupación registral.</strong> El riesgo número uno ahora mismo: si el local no puede separarse del vecino a tiempo, la operación se retrasa (aunque el contrato te protege de perder la señal por ello).</li>
+      <li><strong>Arras confirmatorias sin red de financiación.</strong> Estás comprometido a comprar; si en febrero no tenéis el dinero por causas vuestras, perdéis los 5.000 € y podríais deber más.</li>
+      <li><strong>Liquidez.</strong> Un loft de 42 m² en local convertido es un producto de nicho: se vende, pero a un público más reducido que un piso normal. Puede tardar más.</li>
+      <li><strong>Que la conversión salga por lo previsto.</strong> Si PATRICOVA o un requisito de habitabilidad disparan la obra, la ecuación cambia. El presupuesto cerrado de tu tío es crítico.</li>
+      <li><strong>Copropiedad.</strong> Fácil cuando todo va bien, complicada ante un desacuerdo. El pacto por escrito la protege.</li>
+    </ul>
+    <div class="fork">
+      <div class="opt rec">
+        <span class="verdict">Sensata</span>
+        <div class="ot">Comprar y legalizar antes de mudaros</div>
+        <p>Cuesta algo más y unos meses, pero da vivienda legal de verdad, empadronamiento, seguro normal y un activo vendible como vivienda el día de mañana.</p>
+      </div>
+      <div class="opt no">
+        <span class="verdict">Arriesgada</span>
+        <div class="ot">Vivir ya sin legalizar</div>
+        <p>Más barata y rápida, pero os deja expuestos todo el tiempo: sin empadronamiento limpio, dudas de seguro y riesgo de sanción. No como base del proyecto.</p>
+      </div>
+      <div class="opt mid">
+        <span class="verdict">Válida</span>
+        <div class="ot">No comprarlo</div>
+        <p>Seguir ahorrando y, en su momento, hipoteca a 30 años para la casa grande. Es el camino estándar; no tiene nada de malo. Solo ahorras más despacio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="pasos">
+  <div class="wrap reveal">
+    <span class="num">10 — Próximos pasos</span>
+    <h2>A quién preguntar qué</h2>
+    <div class="who">
+      <div class="card">
+        <div class="role">Un abogado · tuyo, no el del vendedor</div>
+        <h4>Antes de pagar los 5.000 € — la mejor inversión de esta semana</h4>
+        <ul>
+          <li>Revisar el contrato entero, en especial la agrupación registral</li>
+          <li>Equilibrar la cláusula de penalización si es posible</li>
+          <li>Valorar añadir la cláusula de financiación</li>
+          <li>Decidir cómo entra (o no) tu suegra: titularidad, préstamo o donación</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="role">Tu tío · arquitecto</div>
+        <h4>Lo que más cambia el valor real</h4>
+        <ul>
+          <li>Presupuesto cerrado de la conversión, partida por partida</li>
+          <li>Consultar el visor PATRICOVA para esa dirección exacta</li>
+          <li>Confirmar altura, ventilación e iluminación de cada estancia</li>
+          <li>Si el proyecto puede prepararse ya, para presentar licencia pronto</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="role">Los dueños actuales / administrador</div>
+        <h4>Papeles del inmueble</h4>
+        <ul>
+          <li>Nota simple registral (puedes pedirla tú por ~9 € online)</li>
+          <li>Escritura de propiedad y referencia catastral</li>
+          <li>Certificado de la comunidad al corriente de pagos</li>
+          <li>Último IBI y gastos de comunidad del local</li>
+          <li>Informe de habitabilidad que dicen tener, con nº de expediente</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="role">El gestor · padre de tu amiga</div>
+        <h4>Números y financiación reales</h4>
+        <ul>
+          <li>Comparables reales de venta para confirmar si 45.000 € es buen precio</li>
+          <li>Qué banco encaja con vuestro perfil y con qué condiciones reales</li>
+          <li>Renta de mercado confirmada con 2–3 inmobiliarias locales</li>
+          <li>Cómo formalizar la señal (arras) y si conviene un abogado</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note key" style="margin-top:26px">
+      <div class="nh">Resumen honesto</div>
+      <p>La lógica financiera sigue siendo buena y la operación pinta bien. Pero ahora hay un contrato real sobre la mesa, y el orden importa: <strong>abogado tuyo</strong> revisa el contrato (agrupación, arras, suegra) → pides la <strong>nota simple</strong> → rellenas el medio de pago como <strong>transferencia</strong> → y solo entonces pagas los 5.000 €. En paralelo, tu tío cierra el <strong>presupuesto de conversión</strong>. Nada de esto frena la compra; solo la hace segura.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h3>Un recordatorio antes de firmar</h3>
+    <p>Este documento resume un análisis orientativo hecho a partir de la información disponible y de datos públicos de mercado. No sustituye a un abogado, un tasador oficial, un asesor hipotecario ni al criterio del Ayuntamiento de Elche. Precios, impuestos y normativa cambian con el tiempo y dependen del caso concreto: verifícalo todo con profesionales colegiados antes de tomar cualquier decisión o entregar dinero.</p>
+    <p class="fine">Expediente Elche · Documento personal de trabajo</p>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
